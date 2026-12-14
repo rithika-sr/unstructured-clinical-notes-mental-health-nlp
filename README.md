@@ -1,6 +1,7 @@
 # **Mental Health Classification & Risk Detection from Clinical Notes**
 
 
+[![CI](https://github.com/rithika-sr/unstructured-clinical-notes-mental-health-nlp/actions/workflows/ci.yml/badge.svg)](https://github.com/rithika-sr/unstructured-clinical-notes-mental-health-nlp/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![Transformers](https://img.shields.io/badge/🤗-Transformers-yellow.svg)](https://huggingface.co/transformers/)
@@ -209,23 +210,27 @@ This is a **data labeling issue**, not a model architecture problem. Even advanc
 ### Setup
 ```bash
 # Clone repository
-git clone https://github.com/rithika-sr/mental_health_clinical_notes_NLP.git
-cd mental_health_clinical_notes_NLP
+git clone https://github.com/rithika-sr/unstructured-clinical-notes-mental-health-nlp.git
+cd unstructured-clinical-notes-mental-health-nlp
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
+The scripts use paths relative to `scripts/`, so run them from that folder.
+
 ### Train Model (Optional)
 ```bash
-python scripts/train_model.py
+cd scripts
+python train_model.py
 ```
 
 Training takes ~2 hours on CPU, ~30 minutes on GPU.
 
 ### Run Inference
 ```bash
-python scripts/inference_bioclinical.py
+cd scripts
+python inference_bioclinical.py
 ```
 
 **Example Usage:**
@@ -253,11 +258,22 @@ with torch.no_grad():
 # Output: 2 (Moderate Risk)
 ```
 
+### Tests
+
+The severity labels come from keyword rules in `scripts/text_rules.py`, and the text cleaning lives there too. Both are unit tested, and the tests need no model or dataset:
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+CI runs them, plus a lint check, on every push.
+
 ---
 
 ## 📁 Project Structure
 ```
-mental_health_clinical_notes_NLP/
+unstructured-clinical-notes-mental-health-nlp/
 ├── data/
 │   ├── processed/
 │   │   ├── mental_health_preprocessed.csv       # Cleaned dataset
@@ -268,10 +284,13 @@ mental_health_clinical_notes_NLP/
 │   └── 01_data_exploration.ipynb                # EDA and analysis
 ├── scripts/
 │   ├── preprocessing.py                         # Data cleaning & labeling
+│   ├── text_rules.py                            # Severity keyword rules + text cleaning
 │   ├── train_model.py                          # Model training pipeline
 │   └── inference_bioclinical.py                # Inference & demo
+├── tests/                                       # Unit tests for text_rules.py
 ├── models/                                      # Trained models (not in repo)
 ├── requirements.txt
+├── requirements-dev.txt
 └── README.md
 ```
 
