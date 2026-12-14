@@ -27,3 +27,4 @@ models/
 
 # But allow processed CSV files
 !data/processed/*.csv
+.venv/
