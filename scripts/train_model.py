@@ -11,7 +11,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score, f1_score
 from sklearn.utils.class_weight import compute_class_weight
 import torch
-from torch.utils.data import Dataset, DataLoader
 from transformers import (
     AutoTokenizer, 
     AutoModelForSequenceClassification,
@@ -209,12 +208,12 @@ training_args = TrainingArguments(
 )
 
 print("   Training configuration:")
-print(f"   - Model: BioClinicalBERT (clinical text specialist)")
+print("   - Model: BioClinicalBERT (clinical text specialist)")
 print(f"   - Epochs: {training_args.num_train_epochs}")
 print(f"   - Batch size: {training_args.per_device_train_batch_size}")
 print(f"   - Learning rate: {training_args.learning_rate}")
-print(f"   - Max sequence length: 256 tokens")
-print(f"   - Class weights: Enabled (balances minority classes)")
+print("   - Max sequence length: 256 tokens")
+print("   - Class weights: Enabled (balances minority classes)")
 
 # Initialize Trainer
 print("\n8. Initializing Weighted Trainer...")
@@ -300,8 +299,8 @@ with open('../data/processed/classification_report_bioclinical.txt', 'w') as f:
     f.write("Mental Health Crisis Detection - BioClinicalBERT\n")
     f.write("="*80 + "\n\n")
     f.write(f"Model: {model_name}\n")
-    f.write(f"Max Sequence Length: 256 tokens\n")
-    f.write(f"Class Weights: Enabled\n\n")
+    f.write("Max Sequence Length: 256 tokens\n")
+    f.write("Class Weights: Enabled\n\n")
     f.write(report)
     f.write("\n\nClass Weights Used:\n")
     for label, weight in class_weights_dict.items():
@@ -323,10 +322,10 @@ print("   Test set saved to: ../data/processed/test_set.csv")
 print("\n" + "="*80)
 print("MODEL TRAINING COMPLETE!")
 print("="*80)
-print(f"\nBioClinicalBERT Results:")
+print("\nBioClinicalBERT Results:")
 print(f"  Test Accuracy: {test_results['eval_accuracy']:.4f}")
 print(f"  Test F1 (Macro): {test_results['eval_f1_macro']:.4f}")
-print(f"  F1 per class:")
+print("  F1 per class:")
 print(f"    No Risk:   {test_results['eval_f1_no_risk']:.4f}")
 print(f"    Mild:      {test_results['eval_f1_mild']:.4f}")
 print(f"    Moderate:  {test_results['eval_f1_moderate']:.4f}")

@@ -5,8 +5,6 @@ Step 4: Test the trained model with sample predictions
 
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
-import pandas as pd
-import numpy as np
 
 # Severity mapping
 severity_mapping = {
@@ -138,7 +136,7 @@ for i, sample in enumerate(sample_texts, 1):
     
     # Check if prediction matches expectation
     if result['predicted_severity'] == sample['expected']:
-        print(f"\n✓ Prediction matches expected severity!")
+        print("\n✓ Prediction matches expected severity!")
     else:
         print(f"\n✗ Prediction differs from expected (Got: {result['predicted_severity']}, Expected: {sample['expected']})")
 
